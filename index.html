@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Quiz Platform</title>
+  <meta name="description" content="Privacy Policy for the Quiz Platform Chrome Extension. Learn how we collect, use, and protect your data.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --ink: #1a1714;
+      --paper: #f6f1eb;
+      --cream: #ede5db;
+      --warm-gray: #9e9589;
+      --accent: #c4553a;
+      --accent-soft: #c4553a1a;
+      --rule: #d4cdc4;
+      --code-bg: #2b2520;
+      --code-fg: #e8ddd2;
+      --table-stripe: #f0e9e0;
+      --section-num: #c4a882;
+      --serif: 'DM Serif Display', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', 'Consolas', monospace;
+    }
+
+    html {
+      font-size: 17px;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--sans);
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.7;
+      position: relative;
+    }
+
+    /* ── Texture overlay ─────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* ── Layout ───────────────────────────────────────────── */
+    .page {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 4rem 2rem 6rem;
+    }
+
+    /* ── Header ───────────────────────────────────────────── */
+    .masthead {
+      border-bottom: 3px solid var(--ink);
+      padding-bottom: 2.5rem;
+      margin-bottom: 3.5rem;
+      position: relative;
+    }
+
+    .masthead::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--ink);
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+
+    .masthead h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+      letter-spacing: -0.01em;
+    }
+
+    .meta {
+      display: flex;
+      gap: 2rem;
+      font-size: 0.82rem;
+      color: var(--warm-gray);
+      font-weight: 500;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .meta-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    /* ── Table of Contents ────────────────────────────────── */
+    .toc {
+      background: var(--cream);
+      border: 1px solid var(--rule);
+      padding: 1.8rem 2rem;
+      margin-bottom: 3.5rem;
+      position: relative;
+    }
+
+    .toc::before {
+      content: 'Contents';
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--warm-gray);
+      position: absolute;
+      top: -0.5rem;
+      left: 1.5rem;
+      background: var(--cream);
+      padding: 0 0.5rem;
+      font-weight: 500;
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.35rem 2rem;
+    }
+
+    .toc a {
+      font-size: 0.82rem;
+      color: var(--ink);
+      text-decoration: none;
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      padding: 0.2rem 0;
+      transition: color 0.2s;
+    }
+
+    .toc a:hover { color: var(--accent); }
+
+    .toc-num {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--section-num);
+      font-weight: 500;
+      min-width: 1.6rem;
+    }
+
+    /* ── Sections ─────────────────────────────────────────── */
+    .section {
+      margin-bottom: 3rem;
+      scroll-margin-top: 2rem;
+    }
+
+    .section + .section {
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 0.8rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-number {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--section-num);
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      font-weight: 400;
+      line-height: 1.25;
+      letter-spacing: -0.005em;
+    }
+
+    h3 {
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--warm-gray);
+      margin-top: 1.8rem;
+      margin-bottom: 0.8rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+    }
+
+    strong {
+      font-weight: 600;
+    }
+
+    /* ── Tables ────────────────────────────────────────────── */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0 1.5rem;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    thead th {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--warm-gray);
+      font-weight: 500;
+      text-align: left;
+      padding: 0.7rem 1rem;
+      border-bottom: 2px solid var(--ink);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 0.65rem 1rem;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background: var(--table-stripe);
+    }
+
+    /* ── Lists ─────────────────────────────────────────────── */
+    ul {
+      list-style: none;
+      margin: 0.5rem 0 1.2rem;
+    }
+
+    ul li {
+      position: relative;
+      padding-left: 1.3rem;
+      margin-bottom: 0.55rem;
+    }
+
+    ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.65rem;
+      width: 6px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    /* ── Code / technical terms ────────────────────────────── */
+    code {
+      font-family: var(--mono);
+      font-size: 0.82em;
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 0.15em 0.45em;
+      border-radius: 3px;
+      letter-spacing: 0;
+    }
+
+    /* ── Callout box ───────────────────────────────────────── */
+    .callout {
+      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
+      padding: 1rem 1.3rem;
+      margin: 1.2rem 0;
+      font-size: 0.9rem;
+    }
+
+    .callout strong { color: var(--accent); }
+
+    /* ── Not-collected badge ───────────────────────────────── */
+    .badge-no {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--warm-gray);
+      border: 1px solid var(--rule);
+      padding: 0.1em 0.5em;
+      border-radius: 2px;
+    }
+
+    .badge-yes {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.1em 0.5em;
+      border-radius: 2px;
+    }
+
+    /* ── Certifications ────────────────────────────────────── */
+    .certs {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 1.2rem;
+    }
+
+    .cert-item {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .cert-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #2a7d4f;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      flex-shrink: 0;
+    }
+
+    /* ── Footer ────────────────────────────────────────────── */
+    .colophon {
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 3px solid var(--ink);
+      position: relative;
+    }
+
+    .colophon::before {
+      content: '';
+      position: absolute;
+      top: -6px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--ink);
+    }
+
+    .colophon-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
+    }
+
+    .colophon-brand {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+    }
+
+    .colophon-contact {
+      text-align: right;
+      font-size: 0.82rem;
+      color: var(--warm-gray);
+    }
+
+    .colophon-contact a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .colophon-contact a:hover {
+      text-decoration: underline;
+    }
+
+    /* ── Back to top ───────────────────────────────────────── */
+    .back-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 38px;
+      height: 38px;
+      background: var(--ink);
+      color: var(--paper);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.3s, transform 0.3s;
+      z-index: 50;
+    }
+
+    .back-top.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .back-top:hover {
+      background: var(--accent);
+    }
+
+    /* ── Responsive ────────────────────────────────────────── */
+    @media (max-width: 640px) {
+      html { font-size: 15.5px; }
+      .page { padding: 2.5rem 1.2rem 4rem; }
+      .toc-grid { grid-template-columns: 1fr; }
+      .meta { flex-direction: column; gap: 0.5rem; }
+      .colophon-inner { flex-direction: column; }
+      .colophon-contact { text-align: left; }
+      table { font-size: 0.82rem; }
+      thead th, tbody td { padding: 0.5rem 0.6rem; }
+    }
+
+    /* ── Print ─────────────────────────────────────────────── */
+    @media print {
+      body::before { display: none; }
+      .back-top { display: none; }
+      .toc { break-inside: avoid; }
+      .section { break-inside: avoid; }
+    }
+
+    /* ── Entrance animations ───────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .masthead { animation: fadeUp 0.6s ease-out both; }
+    .toc { animation: fadeUp 0.6s ease-out 0.15s both; }
+    .section:nth-child(-n+4) { animation: fadeUp 0.5s ease-out 0.25s both; }
+  </style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ── Masthead ──────────────────────────────────────── -->
+  <header class="masthead">
+    <div class="eyebrow">Quiz Platform &middot; Chrome Extension</div>
+    <h1>Privacy Policy</h1>
+    <div class="meta">
+      <span class="meta-item"><span class="meta-dot"></span> Effective March 21, 2026</span>
+      <span class="meta-item"><span class="meta-dot"></span> Last updated March 21, 2026</span>
+    </div>
+  </header>
+
+  <!-- ── Intro ─────────────────────────────────────────── -->
+  <p>Quiz Platform (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;) operates the Quiz Platform Chrome Extension (the &ldquo;Extension&rdquo;). This Privacy Policy describes how we collect, use, store, and protect your information when you use the Extension.</p>
+  <p>This policy applies to all users of the Extension, including those who access it through the Chrome Web Store. By installing and using the Extension, you agree to the practices described in this Privacy&nbsp;Policy.</p>
+
+  <!-- ── TOC ───────────────────────────────────────────── -->
+  <nav class="toc">
+    <div class="toc-grid">
+      <a href="#s1"><span class="toc-num">01</span> What the Extension Does</a>
+      <a href="#s9"><span class="toc-num">09</span> Children&rsquo;s Privacy</a>
+      <a href="#s2"><span class="toc-num">02</span> Information We Collect</a>
+      <a href="#s10"><span class="toc-num">10</span> International Data Transfers</a>
+      <a href="#s3"><span class="toc-num">03</span> How We Use Your Information</a>
+      <a href="#s11"><span class="toc-num">11</span> Data Retention Summary</a>
+      <a href="#s4"><span class="toc-num">04</span> AI Processing Disclosure</a>
+      <a href="#s12"><span class="toc-num">12</span> Paid Services</a>
+      <a href="#s5"><span class="toc-num">05</span> Data Storage &amp; Security</a>
+      <a href="#s13"><span class="toc-num">13</span> Changes to This Policy</a>
+      <a href="#s6"><span class="toc-num">06</span> Data Sharing &amp; Third Parties</a>
+      <a href="#s14"><span class="toc-num">14</span> Contact Us</a>
+      <a href="#s7"><span class="toc-num">07</span> Chrome Extension Permissions</a>
+      <a href="#cws"><span class="toc-num">&bull;</span> Chrome Web Store Disclosure</a>
+      <a href="#s8"><span class="toc-num">08</span> Your Rights</a>
+    </div>
+  </nav>
+
+  <!-- ── 1. What the Extension Does ───────────────────── -->
+  <section class="section" id="s1">
+    <div class="section-header">
+      <span class="section-number">01</span>
+      <h2>What the Extension Does</h2>
+    </div>
+    <p>Quiz Platform is a workplace documentation learning tool. It allows users to generate AI-powered quizzes from the text content of web pages they are actively viewing. The Extension extracts page content on demand, sends it to our backend server for quiz generation via AI, and presents interactive quizzes within the browser.</p>
+  </section>
+
+  <!-- ── 2. Information We Collect ─────────────────────── -->
+  <section class="section" id="s2">
+    <div class="section-header">
+      <span class="section-number">02</span>
+      <h2>Information We Collect</h2>
+    </div>
+
+    <h3>2.1 Account Information</h3>
+    <p>When you sign in through the Extension, we collect the following via OAuth authentication:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Source</th><th>Data Collected</th><th>OAuth Scopes</th></tr></thead>
+        <tbody>
+          <tr><td>Google OAuth</td><td>Email address, display name, profile picture URL</td><td><code>openid</code> <code>email</code> <code>profile</code></td></tr>
+          <tr><td>Discord OAuth</td><td>Email address, username, avatar</td><td><code>identify</code> <code>email</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>This information is used solely to create and maintain your Quiz Platform account. We do not receive or store your Google or Discord passwords.</p>
+
+    <h3>2.2 Web Page Content</h3>
+    <p>When you explicitly initiate quiz generation on a page, the Extension collects:</p>
+    <ul>
+      <li><strong>Page text content</strong> &mdash; extracted from the active tab&rsquo;s DOM using the Mozilla Readability library. All HTML is stripped and the content is sanitized to plain text using DOMPurify. Content exceeding 50&nbsp;KB is truncated before transmission. For Google Docs, content is fetched via the Google Docs export API.</li>
+      <li><strong>Page URL and title</strong> &mdash; sent alongside content to provide context for quiz generation.</li>
+    </ul>
+    <div class="callout">
+      <strong>Important:</strong> This data is collected only when you actively choose to generate a quiz. The Extension does not passively read, monitor, or scrape page content in the background.
+    </div>
+
+    <h3>2.3 Quiz Interaction Data</h3>
+    <ul>
+      <li><strong>Quiz answers</strong> &mdash; your selected answers for each quiz question, submitted to our server for scoring.</li>
+      <li><strong>Quiz results and statistics</strong> &mdash; score, attempt history, and question coverage metrics, computed and stored server-side.</li>
+    </ul>
+
+    <h3>2.4 Information We Do NOT Collect</h3>
+    <ul>
+      <li>Browsing history or navigation patterns</li>
+      <li>Analytics, telemetry, or usage tracking beyond quiz interactions</li>
+      <li>Cookies</li>
+      <li>Keystrokes, form inputs, or any content outside of explicitly triggered quiz generation</li>
+      <li>Financial or payment information</li>
+    </ul>
+  </section>
+
+  <!-- ── 3. How We Use Your Information ────────────────── -->
+  <section class="section" id="s3">
+    <div class="section-header">
+      <span class="section-number">03</span>
+      <h2>How We Use Your Information</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Purpose</th><th>Data Used</th><th>Legal Basis (GDPR)</th></tr></thead>
+        <tbody>
+          <tr><td>Account creation and authentication</td><td>Email, name, profile picture</td><td>Performance of contract (Art.&nbsp;6(1)(b))</td></tr>
+          <tr><td>Quiz generation via AI</td><td>Page text, URL, title</td><td>Performance of contract (Art.&nbsp;6(1)(b))</td></tr>
+          <tr><td>Quiz scoring and statistics</td><td>Quiz answers, results</td><td>Performance of contract (Art.&nbsp;6(1)(b))</td></tr>
+          <tr><td>New quiz notifications</td><td>Account identifier, page URL</td><td>Legitimate interest (Art.&nbsp;6(1)(f))</td></tr>
+          <tr><td>Security and abuse prevention</td><td>Authentication tokens, IP address (server logs)</td><td>Legitimate interest (Art.&nbsp;6(1)(f))</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>We do not use your data for advertising, profiling, or any purpose unrelated to the Extension&rsquo;s core functionality.</p>
+  </section>
+
+  <!-- ── 4. AI Processing Disclosure ───────────────────── -->
+  <section class="section" id="s4">
+    <div class="section-header">
+      <span class="section-number">04</span>
+      <h2>AI Processing Disclosure</h2>
+    </div>
+    <p>Quiz questions are generated by an AI language model running on our backend server. The following applies to AI processing:</p>
+    <ul>
+      <li>Page content you submit is processed by the AI solely to generate quiz questions for your use.</li>
+      <li><strong>Your content is not used to train, fine-tune, or improve AI models.</strong> It is processed in real time and used only for the immediate quiz generation task.</li>
+      <li>AI processing occurs entirely server-side. No AI models run within the Extension itself.</li>
+      <li>The AI system prompt is fixed server-side; user content is isolated and cannot influence the system behavior.</li>
+    </ul>
+  </section>
+
+  <!-- ── 5. Data Storage and Security ──────────────────── -->
+  <section class="section" id="s5">
+    <div class="section-header">
+      <span class="section-number">05</span>
+      <h2>Data Storage &amp; Security</h2>
+    </div>
+
+    <h3>5.1 Client-Side Storage</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Data</th><th>Storage Mechanism</th><th>Retention</th></tr></thead>
+        <tbody>
+          <tr><td>JWT access token</td><td><code>chrome.storage.session</code></td><td>Cleared when browser session ends</td></tr>
+          <tr><td>Refresh token</td><td><code>chrome.storage.session</code></td><td>Cleared when browser session ends</td></tr>
+          <tr><td>Cached user profile</td><td><code>chrome.storage.session</code></td><td>Cleared when browser session ends</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>All client-side data is stored exclusively in <code>chrome.storage.session</code>, which is ephemeral and automatically cleared when the browser is closed. We never store tokens or credentials in <code>localStorage</code>, <code>chrome.storage.local</code>, cookies, or any persistent client-side mechanism.</p>
+
+    <h3>5.2 Server-Side Storage</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Data</th><th>Storage</th><th>Retention</th></tr></thead>
+        <tbody>
+          <tr><td>User account (email, name, avatar, role)</td><td>PostgreSQL database</td><td>Until account deletion</td></tr>
+          <tr><td>Refresh tokens</td><td>PostgreSQL (SHA-256 hashed, rotated on each use)</td><td>7 days or until revoked</td></tr>
+          <tr><td>Quiz content (generated questions)</td><td>PostgreSQL database</td><td>Until account deletion or quiz removal</td></tr>
+          <tr><td>Quiz results and statistics</td><td>PostgreSQL database</td><td>Until account deletion</td></tr>
+          <tr><td>Submitted page content</td><td>Processed in memory</td><td>Not persisted after generation completes</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>5.3 Security Measures</h3>
+    <ul>
+      <li>All data transmission occurs over HTTPS. The Extension enforces HTTPS for all non-localhost API requests at the code level.</li>
+      <li>Authentication tokens are short-lived (15-minute JWT) with rotating refresh tokens (7-day expiry, SHA-256 hashed).</li>
+      <li>Refresh token rotation includes theft detection: if a previously used token is presented, all tokens for that user are revoked.</li>
+      <li>Server-side anti-cheat measures ensure correct quiz answers are never transmitted to the client before submission.</li>
+      <li>Content input is validated and sanitized on both client and server sides.</li>
+      <li>Strict Content Security Policy: <code>script-src 'self'; object-src 'none'</code>.</li>
+    </ul>
+  </section>
+
+  <!-- ── 6. Data Sharing ──────────────────────────────── -->
+  <section class="section" id="s6">
+    <div class="section-header">
+      <span class="section-number">06</span>
+      <h2>Data Sharing &amp; Third Parties</h2>
+    </div>
+    <p>We do not sell, rent, trade, or otherwise share your personal data with third parties for their own purposes.</p>
+    <p>We share data with the following categories of service providers solely to operate the Extension:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Third Party</th><th>Data Shared</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td>Google (OAuth)</td><td>Authentication request</td><td>User sign-in only; Google does not receive quiz data</td></tr>
+          <tr><td>Discord (OAuth)</td><td>Authentication request</td><td>User sign-in only; Discord does not receive quiz data</td></tr>
+          <tr><td>AI / LLM Provider</td><td>Page text content (no PII)</td><td>Quiz question generation</td></tr>
+          <tr><td>Cloud hosting provider</td><td>All server-side data</td><td>Infrastructure hosting</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The Extension does not embed any third-party analytics, advertising, or tracking scripts.</p>
+  </section>
+
+  <!-- ── 7. Permissions ───────────────────────────────── -->
+  <section class="section" id="s7">
+    <div class="section-header">
+      <span class="section-number">07</span>
+      <h2>Chrome Extension Permissions</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Permission</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><code>activeTab</code></td><td>Read content of the current tab when you initiate quiz generation</td></tr>
+          <tr><td><code>tabs</code></td><td>Query tab information to inject the content script on the correct page</td></tr>
+          <tr><td><code>identity</code></td><td>Facilitate Google and Discord OAuth sign-in flows</td></tr>
+          <tr><td><code>sidePanel</code></td><td>Display quiz interface, statistics, and notifications in Chrome&rsquo;s side panel</td></tr>
+          <tr><td><code>storage</code></td><td>Store authentication tokens in <code>chrome.storage.session</code> (session-only)</td></tr>
+          <tr><td><code>alarms</code></td><td>Schedule periodic checks for quiz generation completion and new quizzes</td></tr>
+          <tr><td><code>notifications</code></td><td>Display browser notifications when new quizzes are assigned</td></tr>
+          <tr><td><code>scripting</code></td><td>Programmatically inject the content extraction script into the active tab</td></tr>
+          <tr><td><code>host_permissions</code></td><td>Inject content scripts on any HTTPS page where you choose to generate a quiz</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      The <code>host_permissions</code> grant does not mean the Extension reads all pages. Content extraction is triggered only by your explicit action. The Extension does not run background content scripts or passively monitor any&nbsp;pages.
+    </div>
+  </section>
+
+  <!-- ── 8. Your Rights ───────────────────────────────── -->
+  <section class="section" id="s8">
+    <div class="section-header">
+      <span class="section-number">08</span>
+      <h2>Your Rights</h2>
+    </div>
+
+    <h3>8.1 GDPR (EEA, UK, and Swiss Residents)</h3>
+    <ul>
+      <li><strong>Right of Access</strong> (Art.&nbsp;15) &mdash; Request a copy of the personal data we hold about you.</li>
+      <li><strong>Right to Rectification</strong> (Art.&nbsp;16) &mdash; Request correction of inaccurate or incomplete data.</li>
+      <li><strong>Right to Erasure</strong> (Art.&nbsp;17) &mdash; Request deletion of your personal data. Upon account deletion, all associated data is permanently removed.</li>
+      <li><strong>Right to Restrict Processing</strong> (Art.&nbsp;18) &mdash; Request limitation of processing in certain circumstances.</li>
+      <li><strong>Right to Data Portability</strong> (Art.&nbsp;20) &mdash; Receive your data in a structured, machine-readable format.</li>
+      <li><strong>Right to Object</strong> (Art.&nbsp;21) &mdash; Object to processing based on legitimate interests.</li>
+      <li><strong>Right to Withdraw Consent</strong> &mdash; Revoke consent at any time by signing out and uninstalling the Extension.</li>
+    </ul>
+    <p>To exercise any of these rights, contact us at <strong>privacy@quiz-platform.dev</strong>. We will respond within 30&nbsp;days.</p>
+    <p>You also have the right to lodge a complaint with your local data protection supervisory authority.</p>
+
+    <h3>8.2 CCPA (California Residents)</h3>
+    <ul>
+      <li><strong>Know</strong> what personal information is collected, used, and shared.</li>
+      <li><strong>Delete</strong> personal information held by us.</li>
+      <li><strong>Opt-out</strong> of the sale of personal information. We do not sell personal information.</li>
+      <li><strong>Non-discrimination</strong> for exercising your privacy rights.</li>
+    </ul>
+    <p>To exercise these rights, contact us at <strong>privacy@quiz-platform.dev</strong>. We will respond within 45&nbsp;days.</p>
+  </section>
+
+  <!-- ── 9. Children's Privacy ─────────────────────────── -->
+  <section class="section" id="s9">
+    <div class="section-header">
+      <span class="section-number">09</span>
+      <h2>Children&rsquo;s Privacy</h2>
+    </div>
+    <p>The Extension is designed for workplace documentation learning and is not directed at children under the age of 16. We do not knowingly collect personal data from children. If you believe a child has provided us with personal data, please contact us at <strong>privacy@quiz-platform.dev</strong> and we will promptly delete&nbsp;it.</p>
+  </section>
+
+  <!-- ── 10. International Data Transfers ──────────────── -->
+  <section class="section" id="s10">
+    <div class="section-header">
+      <span class="section-number">10</span>
+      <h2>International Data Transfers</h2>
+    </div>
+    <p>If you access the Extension from outside the country where our servers are located, your data may be transferred across international borders. In such cases, we ensure appropriate safeguards are in place, including Standard Contractual Clauses (SCCs) approved by the European Commission, where required by applicable&nbsp;law.</p>
+  </section>
+
+  <!-- ── 11. Data Retention Summary ────────────────────── -->
+  <section class="section" id="s11">
+    <div class="section-header">
+      <span class="section-number">11</span>
+      <h2>Data Retention Summary</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Data Category</th><th>Retention Period</th></tr></thead>
+        <tbody>
+          <tr><td>Session tokens (client-side)</td><td>Cleared when browser session ends</td></tr>
+          <tr><td>JWT access tokens</td><td>15 minutes (auto-expire)</td></tr>
+          <tr><td>Refresh tokens</td><td>7 days (auto-expire, revoked on rotation)</td></tr>
+          <tr><td>User account data</td><td>Retained until you delete your account</td></tr>
+          <tr><td>Quiz content and results</td><td>Retained until account deletion or quiz removal</td></tr>
+          <tr><td>Page content submitted for generation</td><td>Processed in memory only; not persisted</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ── 12. Paid Services ─────────────────────────────── -->
+  <section class="section" id="s12">
+    <div class="section-header">
+      <span class="section-number">12</span>
+      <h2>Paid Services &amp; Monetization</h2>
+    </div>
+    <p>Quiz Platform may offer paid subscription plans or premium features in the future. If and when paid services are introduced:</p>
+    <ul>
+      <li><strong>Payment processing</strong> will be handled entirely by third-party payment providers (e.g., Stripe). We will not directly collect, store, or process credit card numbers or banking details.</li>
+      <li><strong>Subscription status</strong> (plan type, expiry date) will be stored on our server to manage feature access. This is not personal financial data.</li>
+      <li>We will update this Privacy Policy and the Chrome Web Store Data Disclosure before collecting any new categories of data related to payments.</li>
+      <li>Paid services involve selling access to <strong>platform features</strong>, not selling or monetizing your personal data.</li>
+    </ul>
+  </section>
+
+  <!-- ── 13. Changes ───────────────────────────────────── -->
+  <section class="section" id="s13">
+    <div class="section-header">
+      <span class="section-number">13</span>
+      <h2>Changes to This Privacy Policy</h2>
+    </div>
+    <p>We may update this Privacy Policy from time to time. When we make material changes, we will update the &ldquo;Last Updated&rdquo; date at the top of this document and, where appropriate, notify you through the Extension. We encourage you to review this policy periodically.</p>
+  </section>
+
+  <!-- ── 14. Contact ───────────────────────────────────── -->
+  <section class="section" id="s14">
+    <div class="section-header">
+      <span class="section-number">14</span>
+      <h2>Contact Us</h2>
+    </div>
+    <p>If you have questions, concerns, or requests regarding this Privacy Policy or our data practices, contact us at:</p>
+    <p><strong>Email:</strong> <a href="mailto:privacy@quiz-platform.dev" style="color: var(--accent); text-decoration: none; font-weight: 500;">privacy@quiz-platform.dev</a></p>
+  </section>
+
+  <!-- ── Chrome Web Store Disclosure ───────────────────── -->
+  <section class="section" id="cws" style="padding-top: 3rem; border-top: 3px solid var(--ink); position: relative;">
+    <div style="position: absolute; top: -6px; left: 0; right: 0; height: 1px; background: var(--ink);"></div>
+    <div class="section-header">
+      <h2>Chrome Web Store Data Disclosure</h2>
+    </div>
+    <p>The following table summarizes our data practices in the format required by the Chrome Web Store Developer Dashboard:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Category</th><th>Collected?</th><th>Usage</th></tr></thead>
+        <tbody>
+          <tr><td>Personally identifiable information (name, email)</td><td><span class="badge-yes">Yes</span></td><td>Account authentication and identification</td></tr>
+          <tr><td>Authentication information</td><td><span class="badge-yes">Yes</span></td><td>OAuth tokens used for sign-in (session-only, not persisted)</td></tr>
+          <tr><td>Web history</td><td><span class="badge-no">No</span></td><td>Not collected</td></tr>
+          <tr><td>User activity (quiz answers, results)</td><td><span class="badge-yes">Yes</span></td><td>Core quiz functionality and personal statistics</td></tr>
+          <tr><td>Website content (page text, URL, title)</td><td><span class="badge-yes">Yes</span></td><td>Quiz generation from actively viewed pages, on user action only</td></tr>
+          <tr><td>Location</td><td><span class="badge-no">No</span></td><td>Not collected</td></tr>
+          <tr><td>Financial and payment information</td><td><span class="badge-no">No</span></td><td>Not collected</td></tr>
+          <tr><td>Health information</td><td><span class="badge-no">No</span></td><td>Not collected</td></tr>
+          <tr><td>Communications</td><td><span class="badge-no">No</span></td><td>Not collected</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="certs">
+      <div class="cert-item"><span class="cert-check">&check;</span> We do <strong>not</strong> sell user data to third parties.</div>
+      <div class="cert-item"><span class="cert-check">&check;</span> We do <strong>not</strong> use or transfer data for purposes unrelated to the Extension&rsquo;s core functionality.</div>
+      <div class="cert-item"><span class="cert-check">&check;</span> We do <strong>not</strong> use or transfer data to determine creditworthiness or for lending purposes.</div>
+    </div>
+  </section>
+
+  <!-- ── Colophon ──────────────────────────────────────── -->
+  <footer class="colophon">
+    <div class="colophon-inner">
+      <div class="colophon-brand">Quiz Platform</div>
+      <div class="colophon-contact">
+        Questions? &nbsp;<a href="mailto:privacy@quiz-platform.dev">privacy@quiz-platform.dev</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<!-- ── Back to top button ──────────────────────────────── -->
+<button class="back-top" onclick="window.scrollTo({top:0})" aria-label="Back to top">&uarr;</button>
+
+<script>
+  const btn = document.querySelector('.back-top');
+  window.addEventListener('scroll', () => {
+    btn.classList.toggle('visible', window.scrollY > 600);
+  }, { passive: true });
+</script>
+
+</body>
+</html>
