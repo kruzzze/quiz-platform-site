@@ -28,22 +28,9 @@
       --mono: 'JetBrains Mono', 'Consolas', monospace;
     }
 
-    html {
-      font-size: 17px;
-      scroll-behavior: smooth;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
+    html { font-size: 17px; scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body { font-family: var(--sans); color: var(--ink); background: var(--paper); line-height: 1.7; position: relative; }
 
-    body {
-      font-family: var(--sans);
-      color: var(--ink);
-      background: var(--paper);
-      line-height: 1.7;
-      position: relative;
-    }
-
-    /* ── Texture overlay ─────────────────────────────────── */
     body::before {
       content: '';
       position: fixed;
@@ -53,14 +40,46 @@
       z-index: 100;
     }
 
-    /* ── Layout ───────────────────────────────────────────── */
-    .page {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 4rem 2rem 6rem;
+    .page { max-width: 780px; margin: 0 auto; padding: 4rem 2rem 6rem; }
+
+    /* ── Language switcher ─────────────────────────────── */
+    .lang-switch {
+      display: flex;
+      gap: 0;
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      overflow: hidden;
+      flex-shrink: 0;
     }
 
-    /* ── Header ───────────────────────────────────────────── */
+    .lang-btn {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.8rem;
+      border: none;
+      background: transparent;
+      color: var(--warm-gray);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lang-btn + .lang-btn { border-left: 1px solid var(--rule); }
+    .lang-btn:hover { color: var(--ink); background: var(--cream); }
+    .lang-btn.active { color: var(--paper); background: var(--ink); }
+
+    /* ── i18n visibility ──────────────────────────────── */
+    [data-lang] { display: none; }
+    html[lang="en"] [data-lang="en"] { display: revert; }
+    html[lang="ru"] [data-lang="ru"] { display: revert; }
+
+    /* Tables inside hidden lang blocks need display:table */
+    html[lang="en"] table[data-lang="en"] { display: table; }
+    html[lang="ru"] table[data-lang="ru"] { display: table; }
+
+    /* ── Header ───────────────────────────────────────── */
     .masthead {
       border-bottom: 3px solid var(--ink);
       padding-bottom: 2.5rem;
@@ -68,14 +87,13 @@
       position: relative;
     }
 
-    .masthead::after {
-      content: '';
-      position: absolute;
-      bottom: -6px;
-      left: 0;
-      right: 0;
-      height: 1px;
-      background: var(--ink);
+    .masthead::after { content: ''; position: absolute; bottom: -6px; left: 0; right: 0; height: 1px; background: var(--ink); }
+
+    .masthead-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
     }
 
     .eyebrow {
@@ -84,7 +102,6 @@
       letter-spacing: 0.15em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 1rem;
       font-weight: 500;
     }
 
@@ -97,29 +114,11 @@
       letter-spacing: -0.01em;
     }
 
-    .meta {
-      display: flex;
-      gap: 2rem;
-      font-size: 0.82rem;
-      color: var(--warm-gray);
-      font-weight: 500;
-    }
+    .meta { display: flex; gap: 2rem; font-size: 0.82rem; color: var(--warm-gray); font-weight: 500; }
+    .meta-item { display: flex; align-items: center; gap: 0.4rem; }
+    .meta-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); display: inline-block; }
 
-    .meta-item {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .meta-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--accent);
-      display: inline-block;
-    }
-
-    /* ── Table of Contents ────────────────────────────────── */
+    /* ── TOC ───────────────────────────────────────────── */
     .toc {
       background: var(--cream);
       border: 1px solid var(--rule);
@@ -128,8 +127,7 @@
       position: relative;
     }
 
-    .toc::before {
-      content: 'Contents';
+    .toc-label {
       font-family: var(--mono);
       font-size: 0.65rem;
       letter-spacing: 0.18em;
@@ -143,298 +141,57 @@
       font-weight: 500;
     }
 
-    .toc-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.35rem 2rem;
-    }
-
-    .toc a {
-      font-size: 0.82rem;
-      color: var(--ink);
-      text-decoration: none;
-      display: flex;
-      align-items: baseline;
-      gap: 0.5rem;
-      padding: 0.2rem 0;
-      transition: color 0.2s;
-    }
-
+    .toc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem 2rem; }
+    .toc a { font-size: 0.82rem; color: var(--ink); text-decoration: none; display: flex; align-items: baseline; gap: 0.5rem; padding: 0.2rem 0; transition: color 0.2s; }
     .toc a:hover { color: var(--accent); }
+    .toc-num { font-family: var(--mono); font-size: 0.7rem; color: var(--section-num); font-weight: 500; min-width: 1.6rem; }
 
-    .toc-num {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      color: var(--section-num);
-      font-weight: 500;
-      min-width: 1.6rem;
-    }
+    /* ── Sections ──────────────────────────────────────── */
+    .section { margin-bottom: 3rem; scroll-margin-top: 2rem; }
+    .section + .section { padding-top: 2.5rem; border-top: 1px solid var(--rule); }
+    .section-header { display: flex; align-items: baseline; gap: 0.8rem; margin-bottom: 1.2rem; }
+    .section-number { font-family: var(--mono); font-size: 0.85rem; color: var(--section-num); font-weight: 500; flex-shrink: 0; }
+    h2 { font-family: var(--serif); font-size: 1.55rem; font-weight: 400; line-height: 1.25; letter-spacing: -0.005em; }
+    h3 { font-family: var(--sans); font-size: 0.95rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--warm-gray); margin-top: 1.8rem; margin-bottom: 0.8rem; }
+    p { margin-bottom: 1rem; }
+    strong { font-weight: 600; }
 
-    /* ── Sections ─────────────────────────────────────────── */
-    .section {
-      margin-bottom: 3rem;
-      scroll-margin-top: 2rem;
-    }
+    /* ── Tables ────────────────────────────────────────── */
+    .table-wrap { overflow-x: auto; margin: 1rem 0 1.5rem; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; line-height: 1.55; }
+    thead th { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--warm-gray); font-weight: 500; text-align: left; padding: 0.7rem 1rem; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+    tbody td { padding: 0.65rem 1rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+    tbody tr:nth-child(even) { background: var(--table-stripe); }
 
-    .section + .section {
-      padding-top: 2.5rem;
-      border-top: 1px solid var(--rule);
-    }
+    /* ── Lists ─────────────────────────────────────────── */
+    ul { list-style: none; margin: 0.5rem 0 1.2rem; }
+    ul li { position: relative; padding-left: 1.3rem; margin-bottom: 0.55rem; }
+    ul li::before { content: ''; position: absolute; left: 0; top: 0.65rem; width: 6px; height: 2px; background: var(--accent); }
 
-    .section-header {
-      display: flex;
-      align-items: baseline;
-      gap: 0.8rem;
-      margin-bottom: 1.2rem;
-    }
+    code { font-family: var(--mono); font-size: 0.82em; background: var(--code-bg); color: var(--code-fg); padding: 0.15em 0.45em; border-radius: 3px; letter-spacing: 0; }
 
-    .section-number {
-      font-family: var(--mono);
-      font-size: 0.85rem;
-      color: var(--section-num);
-      font-weight: 500;
-      flex-shrink: 0;
-    }
-
-    h2 {
-      font-family: var(--serif);
-      font-size: 1.55rem;
-      font-weight: 400;
-      line-height: 1.25;
-      letter-spacing: -0.005em;
-    }
-
-    h3 {
-      font-family: var(--sans);
-      font-size: 0.95rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--warm-gray);
-      margin-top: 1.8rem;
-      margin-bottom: 0.8rem;
-    }
-
-    p {
-      margin-bottom: 1rem;
-    }
-
-    strong {
-      font-weight: 600;
-    }
-
-    /* ── Tables ────────────────────────────────────────────── */
-    .table-wrap {
-      overflow-x: auto;
-      margin: 1rem 0 1.5rem;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-      line-height: 1.55;
-    }
-
-    thead th {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--warm-gray);
-      font-weight: 500;
-      text-align: left;
-      padding: 0.7rem 1rem;
-      border-bottom: 2px solid var(--ink);
-      white-space: nowrap;
-    }
-
-    tbody td {
-      padding: 0.65rem 1rem;
-      border-bottom: 1px solid var(--rule);
-      vertical-align: top;
-    }
-
-    tbody tr:nth-child(even) {
-      background: var(--table-stripe);
-    }
-
-    /* ── Lists ─────────────────────────────────────────────── */
-    ul {
-      list-style: none;
-      margin: 0.5rem 0 1.2rem;
-    }
-
-    ul li {
-      position: relative;
-      padding-left: 1.3rem;
-      margin-bottom: 0.55rem;
-    }
-
-    ul li::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0.65rem;
-      width: 6px;
-      height: 2px;
-      background: var(--accent);
-    }
-
-    /* ── Code / technical terms ────────────────────────────── */
-    code {
-      font-family: var(--mono);
-      font-size: 0.82em;
-      background: var(--code-bg);
-      color: var(--code-fg);
-      padding: 0.15em 0.45em;
-      border-radius: 3px;
-      letter-spacing: 0;
-    }
-
-    /* ── Callout box ───────────────────────────────────────── */
-    .callout {
-      border-left: 3px solid var(--accent);
-      background: var(--accent-soft);
-      padding: 1rem 1.3rem;
-      margin: 1.2rem 0;
-      font-size: 0.9rem;
-    }
-
+    .callout { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 1rem 1.3rem; margin: 1.2rem 0; font-size: 0.9rem; }
     .callout strong { color: var(--accent); }
 
-    /* ── Not-collected badge ───────────────────────────────── */
-    .badge-no {
-      display: inline-block;
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.05em;
-      color: var(--warm-gray);
-      border: 1px solid var(--rule);
-      padding: 0.1em 0.5em;
-      border-radius: 2px;
-    }
+    .badge-no { display: inline-block; font-family: var(--mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.05em; color: var(--warm-gray); border: 1px solid var(--rule); padding: 0.1em 0.5em; border-radius: 2px; }
+    .badge-yes { display: inline-block; font-family: var(--mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.05em; color: var(--accent); border: 1px solid var(--accent); padding: 0.1em 0.5em; border-radius: 2px; }
 
-    .badge-yes {
-      display: inline-block;
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.05em;
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      padding: 0.1em 0.5em;
-      border-radius: 2px;
-    }
+    .certs { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1.2rem; }
+    .cert-item { display: flex; align-items: center; gap: 0.7rem; font-size: 0.88rem; font-weight: 500; }
+    .cert-check { width: 20px; height: 20px; border-radius: 50%; background: #2a7d4f; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; flex-shrink: 0; }
 
-    /* ── Certifications ────────────────────────────────────── */
-    .certs {
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-      margin-top: 1.2rem;
-    }
+    .colophon { margin-top: 4rem; padding-top: 2rem; border-top: 3px solid var(--ink); position: relative; }
+    .colophon::before { content: ''; position: absolute; top: -6px; left: 0; right: 0; height: 1px; background: var(--ink); }
+    .colophon-inner { display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; }
+    .colophon-brand { font-family: var(--serif); font-size: 1.1rem; }
+    .colophon-contact { text-align: right; font-size: 0.82rem; color: var(--warm-gray); }
+    .colophon-contact a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .colophon-contact a:hover { text-decoration: underline; }
 
-    .cert-item {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      font-size: 0.88rem;
-      font-weight: 500;
-    }
+    .back-top { position: fixed; bottom: 2rem; right: 2rem; width: 38px; height: 38px; background: var(--ink); color: var(--paper); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1rem; opacity: 0; transform: translateY(10px); transition: opacity 0.3s, transform 0.3s; z-index: 50; }
+    .back-top.visible { opacity: 1; transform: translateY(0); }
+    .back-top:hover { background: var(--accent); }
 
-    .cert-check {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: #2a7d4f;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.65rem;
-      flex-shrink: 0;
-    }
-
-    /* ── Footer ────────────────────────────────────────────── */
-    .colophon {
-      margin-top: 4rem;
-      padding-top: 2rem;
-      border-top: 3px solid var(--ink);
-      position: relative;
-    }
-
-    .colophon::before {
-      content: '';
-      position: absolute;
-      top: -6px;
-      left: 0;
-      right: 0;
-      height: 1px;
-      background: var(--ink);
-    }
-
-    .colophon-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 2rem;
-    }
-
-    .colophon-brand {
-      font-family: var(--serif);
-      font-size: 1.1rem;
-    }
-
-    .colophon-contact {
-      text-align: right;
-      font-size: 0.82rem;
-      color: var(--warm-gray);
-    }
-
-    .colophon-contact a {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    .colophon-contact a:hover {
-      text-decoration: underline;
-    }
-
-    /* ── Back to top ───────────────────────────────────────── */
-    .back-top {
-      position: fixed;
-      bottom: 2rem;
-      right: 2rem;
-      width: 38px;
-      height: 38px;
-      background: var(--ink);
-      color: var(--paper);
-      border: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1rem;
-      opacity: 0;
-      transform: translateY(10px);
-      transition: opacity 0.3s, transform 0.3s;
-      z-index: 50;
-    }
-
-    .back-top.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .back-top:hover {
-      background: var(--accent);
-    }
-
-    /* ── Responsive ────────────────────────────────────────── */
     @media (max-width: 640px) {
       html { font-size: 15.5px; }
       .page { padding: 2.5rem 1.2rem 4rem; }
@@ -446,20 +203,12 @@
       thead th, tbody td { padding: 0.5rem 0.6rem; }
     }
 
-    /* ── Print ─────────────────────────────────────────────── */
     @media print {
-      body::before { display: none; }
-      .back-top { display: none; }
-      .toc { break-inside: avoid; }
-      .section { break-inside: avoid; }
+      body::before, .back-top, .lang-switch { display: none; }
+      .toc, .section { break-inside: avoid; }
     }
 
-    /* ── Entrance animations ───────────────────────────────── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
     .masthead { animation: fadeUp 0.6s ease-out both; }
     .toc { animation: fadeUp 0.6s ease-out 0.15s both; }
     .section:nth-child(-n+4) { animation: fadeUp 0.5s ease-out 0.25s both; }
@@ -469,23 +218,46 @@
 
 <div class="page">
 
-  <!-- ── Masthead ──────────────────────────────────────── -->
+  <!-- ════════════════════════════════════════════════════ -->
+  <!-- MASTHEAD                                            -->
+  <!-- ════════════════════════════════════════════════════ -->
   <header class="masthead">
-    <div class="eyebrow">Quiz Platform &middot; Chrome Extension</div>
-    <h1>Privacy Policy</h1>
-    <div class="meta">
+    <div class="masthead-top">
+      <div class="eyebrow">Quiz Platform &middot; Chrome Extension</div>
+      <div class="lang-switch">
+        <button class="lang-btn active" data-set-lang="en">EN</button>
+        <button class="lang-btn" data-set-lang="ru">RU</button>
+      </div>
+    </div>
+
+    <h1 data-lang="en">Privacy Policy</h1>
+    <h1 data-lang="ru">Политика конфиденциальности</h1>
+
+    <div class="meta" data-lang="en">
       <span class="meta-item"><span class="meta-dot"></span> Effective March 21, 2026</span>
       <span class="meta-item"><span class="meta-dot"></span> Last updated March 21, 2026</span>
+    </div>
+    <div class="meta" data-lang="ru">
+      <span class="meta-item"><span class="meta-dot"></span> Дата вступления в силу: 21 марта 2026</span>
+      <span class="meta-item"><span class="meta-dot"></span> Последнее обновление: 21 марта 2026</span>
     </div>
   </header>
 
   <!-- ── Intro ─────────────────────────────────────────── -->
-  <p>Quiz Platform (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;) operates the Quiz Platform Chrome Extension (the &ldquo;Extension&rdquo;). This Privacy Policy describes how we collect, use, store, and protect your information when you use the Extension.</p>
-  <p>This policy applies to all users of the Extension, including those who access it through the Chrome Web Store. By installing and using the Extension, you agree to the practices described in this Privacy&nbsp;Policy.</p>
+  <p data-lang="en">Quiz Platform (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;) operates the Quiz Platform Chrome Extension (the &ldquo;Extension&rdquo;). This Privacy Policy describes how we collect, use, store, and protect your information when you use the Extension.</p>
+  <p data-lang="en">This policy applies to all users of the Extension, including those who access it through the Chrome Web Store. By installing and using the Extension, you agree to the practices described in this Privacy&nbsp;Policy.</p>
 
-  <!-- ── TOC ───────────────────────────────────────────── -->
+  <p data-lang="ru">Quiz Platform (&laquo;мы&raquo;, &laquo;наш&raquo; или &laquo;нас&raquo;) управляет расширением Quiz Platform для Chrome (&laquo;Расширение&raquo;). Настоящая Политика конфиденциальности описывает, как мы собираем, используем, храним и защищаем вашу информацию при использовании Расширения.</p>
+  <p data-lang="ru">Политика распространяется на всех пользователей Расширения, включая тех, кто устанавливает его через Chrome Web Store. Устанавливая и используя Расширение, вы соглашаетесь с практиками, описанными в настоящей Политике.</p>
+
+  <!-- ════════════════════════════════════════════════════ -->
+  <!-- TOC                                                 -->
+  <!-- ════════════════════════════════════════════════════ -->
   <nav class="toc">
-    <div class="toc-grid">
+    <span class="toc-label" data-lang="en">Contents</span>
+    <span class="toc-label" data-lang="ru">Содержание</span>
+
+    <div class="toc-grid" data-lang="en">
       <a href="#s1"><span class="toc-num">01</span> What the Extension Does</a>
       <a href="#s9"><span class="toc-num">09</span> Children&rsquo;s Privacy</a>
       <a href="#s2"><span class="toc-num">02</span> Information We Collect</a>
@@ -502,71 +274,143 @@
       <a href="#cws"><span class="toc-num">&bull;</span> Chrome Web Store Disclosure</a>
       <a href="#s8"><span class="toc-num">08</span> Your Rights</a>
     </div>
+
+    <div class="toc-grid" data-lang="ru">
+      <a href="#s1"><span class="toc-num">01</span> Что делает Расширение</a>
+      <a href="#s9"><span class="toc-num">09</span> Конфиденциальность детей</a>
+      <a href="#s2"><span class="toc-num">02</span> Какие данные мы собираем</a>
+      <a href="#s10"><span class="toc-num">10</span> Международная передача данных</a>
+      <a href="#s3"><span class="toc-num">03</span> Как мы используем данные</a>
+      <a href="#s11"><span class="toc-num">11</span> Сроки хранения данных</a>
+      <a href="#s4"><span class="toc-num">04</span> Обработка данных с помощью AI</a>
+      <a href="#s12"><span class="toc-num">12</span> Платные услуги</a>
+      <a href="#s5"><span class="toc-num">05</span> Хранение и безопасность</a>
+      <a href="#s13"><span class="toc-num">13</span> Изменения в Политике</a>
+      <a href="#s6"><span class="toc-num">06</span> Передача данных третьим лицам</a>
+      <a href="#s14"><span class="toc-num">14</span> Контакты</a>
+      <a href="#s7"><span class="toc-num">07</span> Разрешения расширения Chrome</a>
+      <a href="#cws"><span class="toc-num">&bull;</span> Раскрытие для Chrome Web Store</a>
+      <a href="#s8"><span class="toc-num">08</span> Ваши права</a>
+    </div>
   </nav>
 
-  <!-- ── 1. What the Extension Does ───────────────────── -->
+  <!-- ════════════════════════════════════════════════════ -->
+  <!-- 01. WHAT THE EXTENSION DOES                         -->
+  <!-- ════════════════════════════════════════════════════ -->
   <section class="section" id="s1">
     <div class="section-header">
       <span class="section-number">01</span>
-      <h2>What the Extension Does</h2>
+      <h2 data-lang="en">What the Extension Does</h2>
+      <h2 data-lang="ru">Что делает Расширение</h2>
     </div>
-    <p>Quiz Platform is a workplace documentation learning tool. It allows users to generate AI-powered quizzes from the text content of web pages they are actively viewing. The Extension extracts page content on demand, sends it to our backend server for quiz generation via AI, and presents interactive quizzes within the browser.</p>
+    <p data-lang="en">Quiz Platform is a workplace documentation learning tool. It allows users to generate AI-powered quizzes from the text content of web pages they are actively viewing. The Extension extracts page content on demand, sends it to our backend server for quiz generation via AI, and presents interactive quizzes within the browser.</p>
+    <p data-lang="ru">Quiz Platform &mdash; инструмент обучения по рабочей документации. Он позволяет генерировать квизы с помощью AI на основе текстового содержимого веб-страниц, которые вы просматриваете. Расширение извлекает контент страницы по запросу, отправляет его на наш сервер для генерации квиза и отображает интерактивные квизы прямо в браузере.</p>
   </section>
 
-  <!-- ── 2. Information We Collect ─────────────────────── -->
+  <!-- ════════════════════════════════════════════════════ -->
+  <!-- 02. INFORMATION WE COLLECT                          -->
+  <!-- ════════════════════════════════════════════════════ -->
   <section class="section" id="s2">
     <div class="section-header">
       <span class="section-number">02</span>
-      <h2>Information We Collect</h2>
+      <h2 data-lang="en">Information We Collect</h2>
+      <h2 data-lang="ru">Какие данные мы собираем</h2>
     </div>
 
-    <h3>2.1 Account Information</h3>
-    <p>When you sign in through the Extension, we collect the following via OAuth authentication:</p>
+    <!-- EN -->
+    <div data-lang="en">
+      <h3>2.1 Account Information</h3>
+      <p>When you sign in through the Extension, we collect the following via OAuth authentication:</p>
+    </div>
+    <div data-lang="ru">
+      <h3>2.1 Данные аккаунта</h3>
+      <p>При входе через Расширение мы собираем следующие данные через OAuth-авторизацию:</p>
+    </div>
+
     <div class="table-wrap">
-      <table>
+      <table data-lang="en">
         <thead><tr><th>Source</th><th>Data Collected</th><th>OAuth Scopes</th></tr></thead>
         <tbody>
           <tr><td>Google OAuth</td><td>Email address, display name, profile picture URL</td><td><code>openid</code> <code>email</code> <code>profile</code></td></tr>
           <tr><td>Discord OAuth</td><td>Email address, username, avatar</td><td><code>identify</code> <code>email</code></td></tr>
         </tbody>
       </table>
+      <table data-lang="ru">
+        <thead><tr><th>Источник</th><th>Собираемые данные</th><th>OAuth Scopes</th></tr></thead>
+        <tbody>
+          <tr><td>Google OAuth</td><td>Email, отображаемое имя, URL аватара</td><td><code>openid</code> <code>email</code> <code>profile</code></td></tr>
+          <tr><td>Discord OAuth</td><td>Email, имя пользователя, аватар</td><td><code>identify</code> <code>email</code></td></tr>
+        </tbody>
+      </table>
     </div>
-    <p>This information is used solely to create and maintain your Quiz Platform account. We do not receive or store your Google or Discord passwords.</p>
 
-    <h3>2.2 Web Page Content</h3>
-    <p>When you explicitly initiate quiz generation on a page, the Extension collects:</p>
-    <ul>
+    <p data-lang="en">This information is used solely to create and maintain your Quiz Platform account. We do not receive or store your Google or Discord passwords.</p>
+    <p data-lang="ru">Эта информация используется исключительно для создания и поддержания вашего аккаунта Quiz Platform. Мы не получаем и не храним ваши пароли Google или Discord.</p>
+
+    <h3 data-lang="en">2.2 Web Page Content</h3>
+    <h3 data-lang="ru">2.2 Содержимое веб-страниц</h3>
+
+    <p data-lang="en">When you explicitly initiate quiz generation on a page, the Extension collects:</p>
+    <p data-lang="ru">Когда вы явно запускаете генерацию квиза на странице, Расширение собирает:</p>
+
+    <ul data-lang="en">
       <li><strong>Page text content</strong> &mdash; extracted from the active tab&rsquo;s DOM using the Mozilla Readability library. All HTML is stripped and the content is sanitized to plain text using DOMPurify. Content exceeding 50&nbsp;KB is truncated before transmission. For Google Docs, content is fetched via the Google Docs export API.</li>
       <li><strong>Page URL and title</strong> &mdash; sent alongside content to provide context for quiz generation.</li>
     </ul>
-    <div class="callout">
+    <ul data-lang="ru">
+      <li><strong>Текст страницы</strong> &mdash; извлекается из DOM активной вкладки с помощью библиотеки Mozilla Readability. Весь HTML удаляется, контент очищается до простого текста с помощью DOMPurify. Контент свыше 50&nbsp;КБ обрезается перед отправкой. Для Google Docs контент загружается через Google Docs export API.</li>
+      <li><strong>URL и заголовок страницы</strong> &mdash; отправляются вместе с контентом для контекста генерации квиза.</li>
+    </ul>
+
+    <div class="callout" data-lang="en">
       <strong>Important:</strong> This data is collected only when you actively choose to generate a quiz. The Extension does not passively read, monitor, or scrape page content in the background.
     </div>
+    <div class="callout" data-lang="ru">
+      <strong>Важно:</strong> Эти данные собираются только когда вы сами запускаете генерацию квиза. Расширение не читает, не отслеживает и не сканирует содержимое страниц в фоновом режиме.
+    </div>
 
-    <h3>2.3 Quiz Interaction Data</h3>
-    <ul>
+    <h3 data-lang="en">2.3 Quiz Interaction Data</h3>
+    <h3 data-lang="ru">2.3 Данные взаимодействия с квизами</h3>
+
+    <ul data-lang="en">
       <li><strong>Quiz answers</strong> &mdash; your selected answers for each quiz question, submitted to our server for scoring.</li>
       <li><strong>Quiz results and statistics</strong> &mdash; score, attempt history, and question coverage metrics, computed and stored server-side.</li>
     </ul>
+    <ul data-lang="ru">
+      <li><strong>Ответы на квизы</strong> &mdash; выбранные вами ответы отправляются на сервер для подсчёта результатов.</li>
+      <li><strong>Результаты и статистика</strong> &mdash; баллы, история попыток и метрики покрытия вопросов, вычисляемые и хранящиеся на сервере.</li>
+    </ul>
 
-    <h3>2.4 Information We Do NOT Collect</h3>
-    <ul>
+    <h3 data-lang="en">2.4 Information We Do NOT Collect</h3>
+    <h3 data-lang="ru">2.4 Данные, которые мы НЕ собираем</h3>
+
+    <ul data-lang="en">
       <li>Browsing history or navigation patterns</li>
       <li>Analytics, telemetry, or usage tracking beyond quiz interactions</li>
       <li>Cookies</li>
       <li>Keystrokes, form inputs, or any content outside of explicitly triggered quiz generation</li>
       <li>Financial or payment information</li>
     </ul>
+    <ul data-lang="ru">
+      <li>История посещений или паттерны навигации</li>
+      <li>Аналитика, телеметрия или отслеживание активности за пределами квизов</li>
+      <li>Cookies</li>
+      <li>Нажатия клавиш, данные форм или любой контент за пределами явно запущенной генерации квиза</li>
+      <li>Финансовая или платёжная информация</li>
+    </ul>
   </section>
 
-  <!-- ── 3. How We Use Your Information ────────────────── -->
+  <!-- ════════════════════════════════════════════════════ -->
+  <!-- 03. HOW WE USE YOUR INFORMATION                     -->
+  <!-- ════════════════════════════════════════════════════ -->
   <section class="section" id="s3">
     <div class="section-header">
       <span class="section-number">03</span>
-      <h2>How We Use Your Information</h2>
+      <h2 data-lang="en">How We Use Your Information</h2>
+      <h2 data-lang="ru">Как мы используем ваши данные</h2>
     </div>
     <div class="table-wrap">
-      <table>
+      <table data-lang="en">
         <thead><tr><th>Purpose</th><th>Data Used</th><th>Legal Basis (GDPR)</th></tr></thead>
         <tbody>
           <tr><td>Account creation and authentication</td><td>Email, name, profile picture</td><td>Performance of contract (Art.&nbsp;6(1)(b))</td></tr>
@@ -576,35 +420,62 @@
           <tr><td>Security and abuse prevention</td><td>Authentication tokens, IP address (server logs)</td><td>Legitimate interest (Art.&nbsp;6(1)(f))</td></tr>
         </tbody>
       </table>
+      <table data-lang="ru">
+        <thead><tr><th>Цель</th><th>Используемые данные</th><th>Правовое основание (GDPR)</th></tr></thead>
+        <tbody>
+          <tr><td>Создание аккаунта и авторизация</td><td>Email, имя, фото профиля</td><td>Исполнение договора (ст.&nbsp;6(1)(b))</td></tr>
+          <tr><td>Генерация квизов через AI</td><td>Текст страницы, URL, заголовок</td><td>Исполнение договора (ст.&nbsp;6(1)(b))</td></tr>
+          <tr><td>Подсчёт результатов и статистика</td><td>Ответы, результаты квизов</td><td>Исполнение договора (ст.&nbsp;6(1)(b))</td></tr>
+          <tr><td>Уведомления о новых квизах</td><td>Идентификатор аккаунта, URL страницы</td><td>Законный интерес (ст.&nbsp;6(1)(f))</td></tr>
+          <tr><td>Безопасность и предотвращение злоупотреблений</td><td>Токены авторизации, IP-адрес (логи сервера)</td><td>Законный интерес (ст.&nbsp;6(1)(f))</td></tr>
+        </tbody>
+      </table>
     </div>
-    <p>We do not use your data for advertising, profiling, or any purpose unrelated to the Extension&rsquo;s core functionality.</p>
+    <p data-lang="en">We do not use your data for advertising, profiling, or any purpose unrelated to the Extension&rsquo;s core functionality.</p>
+    <p data-lang="ru">Мы не используем ваши данные для рекламы, профилирования или любых целей, не связанных с основным функционалом Расширения.</p>
   </section>
 
-  <!-- ── 4. AI Processing Disclosure ───────────────────── -->
+  <!-- ════════════════════════════════════════════════════ -->
+  <!-- 04. AI PROCESSING DISCLOSURE                        -->
+  <!-- ════════════════════════════════════════════════════ -->
   <section class="section" id="s4">
     <div class="section-header">
       <span class="section-number">04</span>
-      <h2>AI Processing Disclosure</h2>
+      <h2 data-lang="en">AI Processing Disclosure</h2>
+      <h2 data-lang="ru">Обработка данных с помощью AI</h2>
     </div>
-    <p>Quiz questions are generated by an AI language model running on our backend server. The following applies to AI processing:</p>
-    <ul>
+    <p data-lang="en">Quiz questions are generated by an AI language model running on our backend server. The following applies to AI processing:</p>
+    <p data-lang="ru">Вопросы для квизов генерируются языковой моделью AI, работающей на нашем сервере. К обработке данных AI применяется следующее:</p>
+
+    <ul data-lang="en">
       <li>Page content you submit is processed by the AI solely to generate quiz questions for your use.</li>
       <li><strong>Your content is not used to train, fine-tune, or improve AI models.</strong> It is processed in real time and used only for the immediate quiz generation task.</li>
       <li>AI processing occurs entirely server-side. No AI models run within the Extension itself.</li>
       <li>The AI system prompt is fixed server-side; user content is isolated and cannot influence the system behavior.</li>
     </ul>
+    <ul data-lang="ru">
+      <li>Контент, который вы отправляете, обрабатывается AI исключительно для генерации вопросов квиза.</li>
+      <li><strong>Ваш контент не используется для обучения, дообучения или улучшения моделей AI.</strong> Он обрабатывается в реальном времени и используется только для текущей задачи генерации квиза.</li>
+      <li>Обработка AI происходит полностью на стороне сервера. В самом Расширении модели AI не запускаются.</li>
+      <li>Системный промпт AI зафиксирован на сервере; пользовательский контент изолирован и не может влиять на поведение системы.</li>
+    </ul>
   </section>
 
-  <!-- ── 5. Data Storage and Security ──────────────────── -->
+  <!-- ════════════════════════════════════════════════════ -->
+  <!-- 05. DATA STORAGE & SECURITY                         -->
+  <!-- ════════════════════════════════════════════════════ -->
   <section class="section" id="s5">
     <div class="section-header">
       <span class="section-number">05</span>
-      <h2>Data Storage &amp; Security</h2>
+      <h2 data-lang="en">Data Storage &amp; Security</h2>
+      <h2 data-lang="ru">Хранение и безопасность данных</h2>
     </div>
 
-    <h3>5.1 Client-Side Storage</h3>
+    <h3 data-lang="en">5.1 Client-Side Storage</h3>
+    <h3 data-lang="ru">5.1 Хранение на стороне клиента</h3>
+
     <div class="table-wrap">
-      <table>
+      <table data-lang="en">
         <thead><tr><th>Data</th><th>Storage Mechanism</th><th>Retention</th></tr></thead>
         <tbody>
           <tr><td>JWT access token</td><td><code>chrome.storage.session</code></td><td>Cleared when browser session ends</td></tr>
@@ -612,12 +483,24 @@
           <tr><td>Cached user profile</td><td><code>chrome.storage.session</code></td><td>Cleared when browser session ends</td></tr>
         </tbody>
       </table>
+      <table data-lang="ru">
+        <thead><tr><th>Данные</th><th>Механизм хранения</th><th>Срок хранения</th></tr></thead>
+        <tbody>
+          <tr><td>JWT access token</td><td><code>chrome.storage.session</code></td><td>Удаляется при закрытии браузера</td></tr>
+          <tr><td>Refresh token</td><td><code>chrome.storage.session</code></td><td>Удаляется при закрытии браузера</td></tr>
+          <tr><td>Кэш профиля пользователя</td><td><code>chrome.storage.session</code></td><td>Удаляется при закрытии браузера</td></tr>
+        </tbody>
+      </table>
     </div>
-    <p>All client-side data is stored exclusively in <code>chrome.storage.session</code>, which is ephemeral and automatically cleared when the browser is closed. We never store tokens or credentials in <code>localStorage</code>, <code>chrome.storage.local</code>, cookies, or any persistent client-side mechanism.</p>
 
-    <h3>5.2 Server-Side Storage</h3>
+    <p data-lang="en">All client-side data is stored exclusively in <code>chrome.storage.session</code>, which is ephemeral and automatically cleared when the browser is closed. We never store tokens or credentials in <code>localStorage</code>, <code>chrome.storage.local</code>, cookies, or any persistent client-side mechanism.</p>
+    <p data-lang="ru">Все данные на стороне клиента хранятся исключительно в <code>chrome.storage.session</code> &mdash; временном хранилище, которое автоматически очищается при закрытии браузера. Мы никогда не храним токены или учётные данные в <code>localStorage</code>, <code>chrome.storage.local</code>, cookies или любых других постоянных механизмах.</p>
+
+    <h3 data-lang="en">5.2 Server-Side Storage</h3>
+    <h3 data-lang="ru">5.2 Хранение на стороне сервера</h3>
+
     <div class="table-wrap">
-      <table>
+      <table data-lang="en">
         <thead><tr><th>Data</th><th>Storage</th><th>Retention</th></tr></thead>
         <tbody>
           <tr><td>User account (email, name, avatar, role)</td><td>PostgreSQL database</td><td>Until account deletion</td></tr>
@@ -627,10 +510,22 @@
           <tr><td>Submitted page content</td><td>Processed in memory</td><td>Not persisted after generation completes</td></tr>
         </tbody>
       </table>
+      <table data-lang="ru">
+        <thead><tr><th>Данные</th><th>Хранилище</th><th>Срок хранения</th></tr></thead>
+        <tbody>
+          <tr><td>Аккаунт (email, имя, аватар, роль)</td><td>База данных PostgreSQL</td><td>До удаления аккаунта</td></tr>
+          <tr><td>Refresh-токены</td><td>PostgreSQL (SHA-256 хеш, ротация при каждом использовании)</td><td>7 дней или до отзыва</td></tr>
+          <tr><td>Контент квизов (сгенерированные вопросы)</td><td>База данных PostgreSQL</td><td>До удаления аккаунта или квиза</td></tr>
+          <tr><td>Результаты и статистика квизов</td><td>База данных PostgreSQL</td><td>До удаления аккаунта</td></tr>
+          <tr><td>Отправленный контент страницы</td><td>Обрабатывается в оперативной памяти</td><td>Не сохраняется после генерации</td></tr>
+        </tbody>
+      </table>
     </div>
 
-    <h3>5.3 Security Measures</h3>
-    <ul>
+    <h3 data-lang="en">5.3 Security Measures</h3>
+    <h3 data-lang="ru">5.3 Меры безопасности</h3>
+
+    <ul data-lang="en">
       <li>All data transmission occurs over HTTPS. The Extension enforces HTTPS for all non-localhost API requests at the code level.</li>
       <li>Authentication tokens are short-lived (15-minute JWT) with rotating refresh tokens (7-day expiry, SHA-256 hashed).</li>
       <li>Refresh token rotation includes theft detection: if a previously used token is presented, all tokens for that user are revoked.</li>
@@ -638,18 +533,33 @@
       <li>Content input is validated and sanitized on both client and server sides.</li>
       <li>Strict Content Security Policy: <code>script-src 'self'; object-src 'none'</code>.</li>
     </ul>
+    <ul data-lang="ru">
+      <li>Вся передача данных происходит по HTTPS. Расширение принудительно требует HTTPS для всех не-localhost API-запросов на уровне кода.</li>
+      <li>Токены авторизации имеют короткий срок жизни (JWT на 15 минут) с ротацией refresh-токенов (7 дней, SHA-256 хеш).</li>
+      <li>Ротация refresh-токенов включает обнаружение кражи: если предъявлен ранее использованный токен, все токены пользователя отзываются.</li>
+      <li>Серверные античит-меры гарантируют, что правильные ответы никогда не передаются клиенту до отправки ответов.</li>
+      <li>Входные данные валидируются и очищаются как на клиенте, так и на сервере.</li>
+      <li>Строгая Content Security Policy: <code>script-src 'self'; object-src 'none'</code>.</li>
+    </ul>
   </section>
 
-  <!-- ── 6. Data Sharing ──────────────────────────────── -->
+  <!-- ════════════════════════════════════════════════════ -->
+  <!-- 06. DATA SHARING                                    -->
+  <!-- ════════════════════════════════════════════════════ -->
   <section class="section" id="s6">
     <div class="section-header">
       <span class="section-number">06</span>
-      <h2>Data Sharing &amp; Third Parties</h2>
+      <h2 data-lang="en">Data Sharing &amp; Third Parties</h2>
+      <h2 data-lang="ru">Передача данных третьим лицам</h2>
     </div>
-    <p>We do not sell, rent, trade, or otherwise share your personal data with third parties for their own purposes.</p>
-    <p>We share data with the following categories of service providers solely to operate the Extension:</p>
+
+    <p data-lang="en">We do not sell, rent, trade, or otherwise share your personal data with third parties for their own purposes.</p>
+    <p data-lang="en">We share data with the following categories of service providers solely to operate the Extension:</p>
+    <p data-lang="ru">Мы не продаём, не сдаём в аренду, не обмениваем и иным образом не передаём ваши персональные данные третьим лицам для их собственных целей.</p>
+    <p data-lang="ru">Мы передаём данные следующим категориям поставщиков услуг исключительно для работы Расширения:</p>
+
     <div class="table-wrap">
-      <table>
+      <table data-lang="en">
         <thead><tr><th>Third Party</th><th>Data Shared</th><th>Purpose</th></tr></thead>
         <tbody>
           <tr><td>Google (OAuth)</td><td>Authentication request</td><td>User sign-in only; Google does not receive quiz data</td></tr>
@@ -658,18 +568,32 @@
           <tr><td>Cloud hosting provider</td><td>All server-side data</td><td>Infrastructure hosting</td></tr>
         </tbody>
       </table>
+      <table data-lang="ru">
+        <thead><tr><th>Третья сторона</th><th>Передаваемые данные</th><th>Цель</th></tr></thead>
+        <tbody>
+          <tr><td>Google (OAuth)</td><td>Запрос на авторизацию</td><td>Только вход; Google не получает данные квизов</td></tr>
+          <tr><td>Discord (OAuth)</td><td>Запрос на авторизацию</td><td>Только вход; Discord не получает данные квизов</td></tr>
+          <tr><td>Провайдер AI / LLM</td><td>Текстовый контент страницы (без персональных данных)</td><td>Генерация вопросов квиза</td></tr>
+          <tr><td>Облачный хостинг-провайдер</td><td>Все серверные данные</td><td>Хостинг инфраструктуры</td></tr>
+        </tbody>
+      </table>
     </div>
-    <p>The Extension does not embed any third-party analytics, advertising, or tracking scripts.</p>
+
+    <p data-lang="en">The Extension does not embed any third-party analytics, advertising, or tracking scripts.</p>
+    <p data-lang="ru">Расширение не содержит сторонних скриптов аналитики, рекламы или отслеживания.</p>
   </section>
 
-  <!-- ── 7. Permissions ───────────────────────────────── -->
+  <!-- ════════════════════════════════════════════════════ -->
+  <!-- 07. PERMISSIONS                                     -->
+  <!-- ════════════════════════════════════════════════════ -->
   <section class="section" id="s7">
     <div class="section-header">
       <span class="section-number">07</span>
-      <h2>Chrome Extension Permissions</h2>
+      <h2 data-lang="en">Chrome Extension Permissions</h2>
+      <h2 data-lang="ru">Разрешения расширения Chrome</h2>
     </div>
     <div class="table-wrap">
-      <table>
+      <table data-lang="en">
         <thead><tr><th>Permission</th><th>Purpose</th></tr></thead>
         <tbody>
           <tr><td><code>activeTab</code></td><td>Read content of the current tab when you initiate quiz generation</td></tr>
@@ -683,21 +607,44 @@
           <tr><td><code>host_permissions</code></td><td>Inject content scripts on any HTTPS page where you choose to generate a quiz</td></tr>
         </tbody>
       </table>
+      <table data-lang="ru">
+        <thead><tr><th>Разрешение</th><th>Назначение</th></tr></thead>
+        <tbody>
+          <tr><td><code>activeTab</code></td><td>Чтение контента текущей вкладки при запуске генерации квиза</td></tr>
+          <tr><td><code>tabs</code></td><td>Запрос информации о вкладке для инъекции content script на нужную страницу</td></tr>
+          <tr><td><code>identity</code></td><td>Авторизация через Google и Discord OAuth</td></tr>
+          <tr><td><code>sidePanel</code></td><td>Отображение интерфейса квизов, статистики и уведомлений в боковой панели Chrome</td></tr>
+          <tr><td><code>storage</code></td><td>Хранение токенов авторизации в <code>chrome.storage.session</code> (только сессия)</td></tr>
+          <tr><td><code>alarms</code></td><td>Периодические проверки статуса генерации и новых квизов</td></tr>
+          <tr><td><code>notifications</code></td><td>Уведомления в браузере о назначенных квизах</td></tr>
+          <tr><td><code>scripting</code></td><td>Программная инъекция скрипта извлечения контента в активную вкладку</td></tr>
+          <tr><td><code>host_permissions</code></td><td>Инъекция content script на любую HTTPS-страницу, где вы решите сгенерировать квиз</td></tr>
+        </tbody>
+      </table>
     </div>
-    <div class="callout">
+
+    <div class="callout" data-lang="en">
       The <code>host_permissions</code> grant does not mean the Extension reads all pages. Content extraction is triggered only by your explicit action. The Extension does not run background content scripts or passively monitor any&nbsp;pages.
+    </div>
+    <div class="callout" data-lang="ru">
+      Разрешение <code>host_permissions</code> не означает, что Расширение читает все страницы. Извлечение контента запускается только по вашему явному действию. Расширение не запускает фоновые content script и не отслеживает страницы пассивно.
     </div>
   </section>
 
-  <!-- ── 8. Your Rights ───────────────────────────────── -->
+  <!-- ════════════════════════════════════════════════════ -->
+  <!-- 08. YOUR RIGHTS                                     -->
+  <!-- ════════════════════════════════════════════════════ -->
   <section class="section" id="s8">
     <div class="section-header">
       <span class="section-number">08</span>
-      <h2>Your Rights</h2>
+      <h2 data-lang="en">Your Rights</h2>
+      <h2 data-lang="ru">Ваши права</h2>
     </div>
 
-    <h3>8.1 GDPR (EEA, UK, and Swiss Residents)</h3>
-    <ul>
+    <h3 data-lang="en">8.1 GDPR (EEA, UK, and Swiss Residents)</h3>
+    <h3 data-lang="ru">8.1 GDPR (резиденты ЕЭЗ, Великобритании и Швейцарии)</h3>
+
+    <ul data-lang="en">
       <li><strong>Right of Access</strong> (Art.&nbsp;15) &mdash; Request a copy of the personal data we hold about you.</li>
       <li><strong>Right to Rectification</strong> (Art.&nbsp;16) &mdash; Request correction of inaccurate or incomplete data.</li>
       <li><strong>Right to Erasure</strong> (Art.&nbsp;17) &mdash; Request deletion of your personal data. Upon account deletion, all associated data is permanently removed.</li>
@@ -706,45 +653,78 @@
       <li><strong>Right to Object</strong> (Art.&nbsp;21) &mdash; Object to processing based on legitimate interests.</li>
       <li><strong>Right to Withdraw Consent</strong> &mdash; Revoke consent at any time by signing out and uninstalling the Extension.</li>
     </ul>
-    <p>To exercise any of these rights, contact us at <strong>privacy@quiz-platform.dev</strong>. We will respond within 30&nbsp;days.</p>
-    <p>You also have the right to lodge a complaint with your local data protection supervisory authority.</p>
+    <ul data-lang="ru">
+      <li><strong>Право на доступ</strong> (ст.&nbsp;15) &mdash; запросить копию персональных данных, которые мы храним о вас.</li>
+      <li><strong>Право на исправление</strong> (ст.&nbsp;16) &mdash; запросить исправление неточных или неполных данных.</li>
+      <li><strong>Право на удаление</strong> (ст.&nbsp;17) &mdash; запросить удаление персональных данных. При удалении аккаунта все связанные данные удаляются безвозвратно.</li>
+      <li><strong>Право на ограничение обработки</strong> (ст.&nbsp;18) &mdash; запросить ограничение обработки в определённых обстоятельствах.</li>
+      <li><strong>Право на переносимость данных</strong> (ст.&nbsp;20) &mdash; получить данные в структурированном, машиночитаемом формате.</li>
+      <li><strong>Право на возражение</strong> (ст.&nbsp;21) &mdash; возразить против обработки на основании законных интересов.</li>
+      <li><strong>Право на отзыв согласия</strong> &mdash; отозвать согласие в любое время, выйдя из аккаунта и удалив Расширение.</li>
+    </ul>
 
-    <h3>8.2 CCPA (California Residents)</h3>
-    <ul>
+    <p data-lang="en">To exercise any of these rights, contact us at <strong>privacy@quiz-platform.dev</strong>. We will respond within 30&nbsp;days.</p>
+    <p data-lang="en">You also have the right to lodge a complaint with your local data protection supervisory authority.</p>
+    <p data-lang="ru">Для реализации любого из этих прав свяжитесь с нами: <strong>privacy@quiz-platform.dev</strong>. Мы ответим в течение 30&nbsp;дней.</p>
+    <p data-lang="ru">Вы также имеете право подать жалобу в местный орган по защите данных.</p>
+
+    <h3 data-lang="en">8.2 CCPA (California Residents)</h3>
+    <h3 data-lang="ru">8.2 CCPA (резиденты Калифорнии)</h3>
+
+    <ul data-lang="en">
       <li><strong>Know</strong> what personal information is collected, used, and shared.</li>
       <li><strong>Delete</strong> personal information held by us.</li>
       <li><strong>Opt-out</strong> of the sale of personal information. We do not sell personal information.</li>
       <li><strong>Non-discrimination</strong> for exercising your privacy rights.</li>
     </ul>
-    <p>To exercise these rights, contact us at <strong>privacy@quiz-platform.dev</strong>. We will respond within 45&nbsp;days.</p>
+    <ul data-lang="ru">
+      <li><strong>Знать</strong>, какая персональная информация собирается, используется и передаётся.</li>
+      <li><strong>Удалить</strong> персональную информацию, хранящуюся у нас.</li>
+      <li><strong>Отказаться</strong> от продажи персональной информации. Мы не продаём персональную информацию.</li>
+      <li><strong>Отсутствие дискриминации</strong> за реализацию ваших прав на конфиденциальность.</li>
+    </ul>
+
+    <p data-lang="en">To exercise these rights, contact us at <strong>privacy@quiz-platform.dev</strong>. We will respond within 45&nbsp;days.</p>
+    <p data-lang="ru">Для реализации этих прав свяжитесь с нами: <strong>privacy@quiz-platform.dev</strong>. Мы ответим в течение 45&nbsp;дней.</p>
   </section>
 
-  <!-- ── 9. Children's Privacy ─────────────────────────── -->
+  <!-- ════════════════════════════════════════════════════ -->
+  <!-- 09. CHILDREN'S PRIVACY                              -->
+  <!-- ════════════════════════════════════════════════════ -->
   <section class="section" id="s9">
     <div class="section-header">
       <span class="section-number">09</span>
-      <h2>Children&rsquo;s Privacy</h2>
+      <h2 data-lang="en">Children&rsquo;s Privacy</h2>
+      <h2 data-lang="ru">Конфиденциальность детей</h2>
     </div>
-    <p>The Extension is designed for workplace documentation learning and is not directed at children under the age of 16. We do not knowingly collect personal data from children. If you believe a child has provided us with personal data, please contact us at <strong>privacy@quiz-platform.dev</strong> and we will promptly delete&nbsp;it.</p>
+    <p data-lang="en">The Extension is designed for workplace documentation learning and is not directed at children under the age of 16. We do not knowingly collect personal data from children. If you believe a child has provided us with personal data, please contact us at <strong>privacy@quiz-platform.dev</strong> and we will promptly delete&nbsp;it.</p>
+    <p data-lang="ru">Расширение предназначено для обучения по рабочей документации и не направлено на детей младше 16 лет. Мы сознательно не собираем персональные данные детей. Если вы считаете, что ребёнок предоставил нам свои данные, свяжитесь с нами: <strong>privacy@quiz-platform.dev</strong> &mdash; мы незамедлительно их удалим.</p>
   </section>
 
-  <!-- ── 10. International Data Transfers ──────────────── -->
+  <!-- ════════════════════════════════════════════════════ -->
+  <!-- 10. INTERNATIONAL DATA TRANSFERS                    -->
+  <!-- ════════════════════════════════════════════════════ -->
   <section class="section" id="s10">
     <div class="section-header">
       <span class="section-number">10</span>
-      <h2>International Data Transfers</h2>
+      <h2 data-lang="en">International Data Transfers</h2>
+      <h2 data-lang="ru">Международная передача данных</h2>
     </div>
-    <p>If you access the Extension from outside the country where our servers are located, your data may be transferred across international borders. In such cases, we ensure appropriate safeguards are in place, including Standard Contractual Clauses (SCCs) approved by the European Commission, where required by applicable&nbsp;law.</p>
+    <p data-lang="en">If you access the Extension from outside the country where our servers are located, your data may be transferred across international borders. In such cases, we ensure appropriate safeguards are in place, including Standard Contractual Clauses (SCCs) approved by the European Commission, where required by applicable&nbsp;law.</p>
+    <p data-lang="ru">Если вы используете Расширение из страны, отличной от той, где расположены наши серверы, ваши данные могут быть переданы через международные границы. В таких случаях мы обеспечиваем надлежащие меры защиты, включая Стандартные договорные условия (SCC), утверждённые Европейской комиссией, если это требуется применимым законодательством.</p>
   </section>
 
-  <!-- ── 11. Data Retention Summary ────────────────────── -->
+  <!-- ════════════════════════════════════════════════════ -->
+  <!-- 11. DATA RETENTION SUMMARY                          -->
+  <!-- ════════════════════════════════════════════════════ -->
   <section class="section" id="s11">
     <div class="section-header">
       <span class="section-number">11</span>
-      <h2>Data Retention Summary</h2>
+      <h2 data-lang="en">Data Retention Summary</h2>
+      <h2 data-lang="ru">Сроки хранения данных</h2>
     </div>
     <div class="table-wrap">
-      <table>
+      <table data-lang="en">
         <thead><tr><th>Data Category</th><th>Retention Period</th></tr></thead>
         <tbody>
           <tr><td>Session tokens (client-side)</td><td>Cleared when browser session ends</td></tr>
@@ -755,52 +735,89 @@
           <tr><td>Page content submitted for generation</td><td>Processed in memory only; not persisted</td></tr>
         </tbody>
       </table>
+      <table data-lang="ru">
+        <thead><tr><th>Категория данных</th><th>Срок хранения</th></tr></thead>
+        <tbody>
+          <tr><td>Сессионные токены (клиент)</td><td>Удаляются при закрытии браузера</td></tr>
+          <tr><td>JWT access-токены</td><td>15 минут (автоистечение)</td></tr>
+          <tr><td>Refresh-токены</td><td>7 дней (автоистечение, отзыв при ротации)</td></tr>
+          <tr><td>Данные аккаунта</td><td>До удаления аккаунта</td></tr>
+          <tr><td>Контент и результаты квизов</td><td>До удаления аккаунта или квиза</td></tr>
+          <tr><td>Контент страницы для генерации</td><td>Обрабатывается в памяти; не сохраняется</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
-  <!-- ── 12. Paid Services ─────────────────────────────── -->
+  <!-- ════════════════════════════════════════════════════ -->
+  <!-- 12. PAID SERVICES                                   -->
+  <!-- ════════════════════════════════════════════════════ -->
   <section class="section" id="s12">
     <div class="section-header">
       <span class="section-number">12</span>
-      <h2>Paid Services &amp; Monetization</h2>
+      <h2 data-lang="en">Paid Services &amp; Monetization</h2>
+      <h2 data-lang="ru">Платные услуги и монетизация</h2>
     </div>
-    <p>Quiz Platform may offer paid subscription plans or premium features in the future. If and when paid services are introduced:</p>
-    <ul>
+
+    <p data-lang="en">Quiz Platform may offer paid subscription plans or premium features in the future. If and when paid services are introduced:</p>
+    <p data-lang="ru">Quiz Platform может предложить платные подписки или премиум-функции в будущем. При введении платных услуг:</p>
+
+    <ul data-lang="en">
       <li><strong>Payment processing</strong> will be handled entirely by third-party payment providers (e.g., Stripe). We will not directly collect, store, or process credit card numbers or banking details.</li>
       <li><strong>Subscription status</strong> (plan type, expiry date) will be stored on our server to manage feature access. This is not personal financial data.</li>
       <li>We will update this Privacy Policy and the Chrome Web Store Data Disclosure before collecting any new categories of data related to payments.</li>
       <li>Paid services involve selling access to <strong>platform features</strong>, not selling or monetizing your personal data.</li>
     </ul>
+    <ul data-lang="ru">
+      <li><strong>Обработка платежей</strong> будет полностью выполняться сторонними платёжными провайдерами (например, Stripe). Мы не будем напрямую собирать, хранить или обрабатывать номера банковских карт.</li>
+      <li><strong>Статус подписки</strong> (тип плана, дата окончания) будет храниться на нашем сервере для управления доступом к функциям. Это не является финансовыми персональными данными.</li>
+      <li>Мы обновим настоящую Политику и раскрытие для Chrome Web Store перед сбором любых новых категорий данных, связанных с платежами.</li>
+      <li>Платные услуги подразумевают продажу доступа к <strong>функциям платформы</strong>, а не продажу или монетизацию ваших персональных данных.</li>
+    </ul>
   </section>
 
-  <!-- ── 13. Changes ───────────────────────────────────── -->
+  <!-- ════════════════════════════════════════════════════ -->
+  <!-- 13. CHANGES                                         -->
+  <!-- ════════════════════════════════════════════════════ -->
   <section class="section" id="s13">
     <div class="section-header">
       <span class="section-number">13</span>
-      <h2>Changes to This Privacy Policy</h2>
+      <h2 data-lang="en">Changes to This Privacy Policy</h2>
+      <h2 data-lang="ru">Изменения в Политике конфиденциальности</h2>
     </div>
-    <p>We may update this Privacy Policy from time to time. When we make material changes, we will update the &ldquo;Last Updated&rdquo; date at the top of this document and, where appropriate, notify you through the Extension. We encourage you to review this policy periodically.</p>
+    <p data-lang="en">We may update this Privacy Policy from time to time. When we make material changes, we will update the &ldquo;Last Updated&rdquo; date at the top of this document and, where appropriate, notify you through the Extension. We encourage you to review this policy periodically.</p>
+    <p data-lang="ru">Мы можем время от времени обновлять настоящую Политику. При существенных изменениях мы обновим дату &laquo;Последнее обновление&raquo; в начале документа и, при необходимости, уведомим вас через Расширение. Рекомендуем периодически просматривать эту Политику.</p>
   </section>
 
-  <!-- ── 14. Contact ───────────────────────────────────── -->
+  <!-- ════════════════════════════════════════════════════ -->
+  <!-- 14. CONTACT                                         -->
+  <!-- ════════════════════════════════════════════════════ -->
   <section class="section" id="s14">
     <div class="section-header">
       <span class="section-number">14</span>
-      <h2>Contact Us</h2>
+      <h2 data-lang="en">Contact Us</h2>
+      <h2 data-lang="ru">Контакты</h2>
     </div>
-    <p>If you have questions, concerns, or requests regarding this Privacy Policy or our data practices, contact us at:</p>
+    <p data-lang="en">If you have questions, concerns, or requests regarding this Privacy Policy or our data practices, contact us at:</p>
+    <p data-lang="ru">Если у вас есть вопросы, замечания или запросы относительно настоящей Политики или наших практик работы с данными, свяжитесь с нами:</p>
     <p><strong>Email:</strong> <a href="mailto:privacy@quiz-platform.dev" style="color: var(--accent); text-decoration: none; font-weight: 500;">privacy@quiz-platform.dev</a></p>
   </section>
 
-  <!-- ── Chrome Web Store Disclosure ───────────────────── -->
+  <!-- ════════════════════════════════════════════════════ -->
+  <!-- CHROME WEB STORE DISCLOSURE                         -->
+  <!-- ════════════════════════════════════════════════════ -->
   <section class="section" id="cws" style="padding-top: 3rem; border-top: 3px solid var(--ink); position: relative;">
     <div style="position: absolute; top: -6px; left: 0; right: 0; height: 1px; background: var(--ink);"></div>
     <div class="section-header">
-      <h2>Chrome Web Store Data Disclosure</h2>
+      <h2 data-lang="en">Chrome Web Store Data Disclosure</h2>
+      <h2 data-lang="ru">Раскрытие данных для Chrome Web Store</h2>
     </div>
-    <p>The following table summarizes our data practices in the format required by the Chrome Web Store Developer Dashboard:</p>
+
+    <p data-lang="en">The following table summarizes our data practices in the format required by the Chrome Web Store Developer Dashboard:</p>
+    <p data-lang="ru">Следующая таблица суммирует наши практики работы с данными в формате, требуемом Chrome Web Store Developer Dashboard:</p>
+
     <div class="table-wrap">
-      <table>
+      <table data-lang="en">
         <thead><tr><th>Category</th><th>Collected?</th><th>Usage</th></tr></thead>
         <tbody>
           <tr><td>Personally identifiable information (name, email)</td><td><span class="badge-yes">Yes</span></td><td>Account authentication and identification</td></tr>
@@ -814,12 +831,31 @@
           <tr><td>Communications</td><td><span class="badge-no">No</span></td><td>Not collected</td></tr>
         </tbody>
       </table>
+      <table data-lang="ru">
+        <thead><tr><th>Категория</th><th>Собирается?</th><th>Использование</th></tr></thead>
+        <tbody>
+          <tr><td>Персональная информация (имя, email)</td><td><span class="badge-yes">Да</span></td><td>Авторизация и идентификация аккаунта</td></tr>
+          <tr><td>Данные авторизации</td><td><span class="badge-yes">Да</span></td><td>OAuth-токены для входа (только сессия, не сохраняются)</td></tr>
+          <tr><td>История посещений</td><td><span class="badge-no">Нет</span></td><td>Не собирается</td></tr>
+          <tr><td>Активность пользователя (ответы, результаты)</td><td><span class="badge-yes">Да</span></td><td>Основной функционал квизов и персональная статистика</td></tr>
+          <tr><td>Содержимое сайтов (текст, URL, заголовок)</td><td><span class="badge-yes">Да</span></td><td>Генерация квизов по активно просматриваемым страницам, только по действию пользователя</td></tr>
+          <tr><td>Геолокация</td><td><span class="badge-no">Нет</span></td><td>Не собирается</td></tr>
+          <tr><td>Финансовая и платёжная информация</td><td><span class="badge-no">Нет</span></td><td>Не собирается</td></tr>
+          <tr><td>Данные о здоровье</td><td><span class="badge-no">Нет</span></td><td>Не собирается</td></tr>
+          <tr><td>Коммуникации</td><td><span class="badge-no">Нет</span></td><td>Не собирается</td></tr>
+        </tbody>
+      </table>
     </div>
 
-    <div class="certs">
+    <div class="certs" data-lang="en">
       <div class="cert-item"><span class="cert-check">&check;</span> We do <strong>not</strong> sell user data to third parties.</div>
       <div class="cert-item"><span class="cert-check">&check;</span> We do <strong>not</strong> use or transfer data for purposes unrelated to the Extension&rsquo;s core functionality.</div>
       <div class="cert-item"><span class="cert-check">&check;</span> We do <strong>not</strong> use or transfer data to determine creditworthiness or for lending purposes.</div>
+    </div>
+    <div class="certs" data-lang="ru">
+      <div class="cert-item"><span class="cert-check">&check;</span> Мы <strong>не</strong> продаём данные пользователей третьим лицам.</div>
+      <div class="cert-item"><span class="cert-check">&check;</span> Мы <strong>не</strong> используем и не передаём данные для целей, не связанных с основным функционалом Расширения.</div>
+      <div class="cert-item"><span class="cert-check">&check;</span> Мы <strong>не</strong> используем и не передаём данные для оценки кредитоспособности или целей кредитования.</div>
     </div>
   </section>
 
@@ -828,17 +864,40 @@
     <div class="colophon-inner">
       <div class="colophon-brand">Quiz Platform</div>
       <div class="colophon-contact">
-        Questions? &nbsp;<a href="mailto:privacy@quiz-platform.dev">privacy@quiz-platform.dev</a>
+        <span data-lang="en">Questions?</span>
+        <span data-lang="ru">Вопросы?</span>
+        &nbsp;<a href="mailto:privacy@quiz-platform.dev">privacy@quiz-platform.dev</a>
       </div>
     </div>
   </footer>
 
 </div>
 
-<!-- ── Back to top button ──────────────────────────────── -->
+<!-- ── Back to top ──────────────────────────────────────── -->
 <button class="back-top" onclick="window.scrollTo({top:0})" aria-label="Back to top">&uarr;</button>
 
 <script>
+  // ── Language switcher ──────────────────────────────────
+  const root = document.documentElement;
+  const buttons = document.querySelectorAll('[data-set-lang]');
+
+  function setLang(lang) {
+    root.lang = lang;
+    buttons.forEach(b => b.classList.toggle('active', b.dataset.setLang === lang));
+    try { localStorage.setItem('qp-privacy-lang', lang); } catch {}
+  }
+
+  buttons.forEach(b => b.addEventListener('click', () => setLang(b.dataset.setLang)));
+
+  // Restore saved preference, or detect browser language
+  const saved = (() => { try { return localStorage.getItem('qp-privacy-lang'); } catch { return null; } })();
+  if (saved) {
+    setLang(saved);
+  } else if (navigator.language.startsWith('ru')) {
+    setLang('ru');
+  }
+
+  // ── Back to top ────────────────────────────────────────
   const btn = document.querySelector('.back-top');
   window.addEventListener('scroll', () => {
     btn.classList.toggle('visible', window.scrollY > 600);
